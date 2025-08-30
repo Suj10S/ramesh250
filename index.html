@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramesh Magar | Portfolio</title>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  * {margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif;}
+
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff3e0;
+    color: #263238;
+    scroll-behavior: smooth;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(90deg, #e53935, #ff9800);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+  }
+  header h2 {font-size: 22px; color: #fff;}
+  nav {display: flex;}
+  nav ul {display: flex; list-style: none;}
+  nav ul li {margin: 0 15px;}
+  nav ul li a {color: white; text-decoration: none; font-weight: bold; transition: color 0.3s;}
+  nav ul li a:hover {color: #ffe082;}
+
+  /* Hamburger Menu */
+  .menu-toggle {display: none; flex-direction: column; cursor: pointer;}
+  .menu-toggle div {width: 25px; height: 3px; background: white; margin: 5px; transition: 0.3s;}
+
+  /* Hero Section */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to right, #ff7043, #ff5722);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  #home h1 {font-size: 50px; text-shadow: 2px 2px 6px rgba(0,0,0,0.4); margin-bottom: 20px;}
+  #home p {font-size: 20px; margin-top: 10px; color: #ffe0b2;}
+
+  /* New Photo Animation */
+  .photo-container {
+    position: relative;
+    width: 400px;
+    max-width: 90%;
+    height: 300px;
+    margin-top: 30px;
+    overflow: hidden;
+    border-radius: 15px;
+    perspective: 1000px;
+  }
+
+  .photo-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 1.5s ease;
+  }
+
+  .animation-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Animation states */
+  .photo-container img.blur {
+    filter: blur(10px);
+    transform: scale(1.05);
+  }
+
+  .photo-container img.clear {
+    filter: blur(0);
+    transform: scale(1);
+  }
+
+  .photo-container img.glass-effect {
+    filter: brightness(1.2) contrast(0.9);
+    transform: scale(1.02);
+    box-shadow: 
+      0 0 10px rgba(255, 255, 255, 0.6),
+      0 0 20px rgba(255, 255, 255, 0.4),
+      0 0 30px rgba(255, 255, 255, 0.2);
+  }
+
+  .crack {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    z-index: 2;
+  }
+
+  .crack-1 {
+    width: 2px;
+    height: 80px;
+    top: 30%;
+    left: 40%;
+    transform: rotate(30deg);
+    animation: crackAppear 0.5s ease forwards;
+  }
+
+  .crack-2 {
+    width: 2px;
+    height: 60px;
+    top: 40%;
+    left: 50%;
+    transform: rotate(-15deg);
+    animation: crackAppear 0.5s ease 0.2s forwards;
+  }
+
+  .crack-3 {
+    width: 2px;
+    height: 100px;
+    top: 20%;
+    left: 60%;
+    transform: rotate(45deg);
+    animation: crackAppear 0.5s ease 0.4s forwards;
+  }
+
+  @keyframes crackAppear {
+    0% { height: 0; opacity: 0; }
+    100% { height: 80px; opacity: 1; }
+  }
+
+  /* Image Slider */
+  .slider-container {
+    position: relative;
+    width: 400px;
+    max-width: 90%;
+    height: 300px;
+    margin-top: 30px;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  }
+  
+  .slides {
+    display: flex;
+    width: 300%;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+  }
+  
+  .slide {
+    width: 33.33%;
+    height: 100%;
+  }
+  
+  .slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .slider-nav {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .slider-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .slider-dot.active {
+    background: white;
+  }
+  
+  .slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.4);
+    color: white;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s;
+    z-index: 10;
+  }
+  
+  .slider-arrow:hover {
+    background: rgba(0,0,0,0.7);
+  }
+  
+  .slider-arrow.prev {
+    left: 15px;
+  }
+  
+  .slider-arrow.next {
+    right: 15px;
+  }
+
+  /* About */
+  #about {padding: 60px 20px; text-align: center;}
+  #about h2 {color: #e53935; margin-bottom: 20px;}
+  #about p {line-height: 1.6; font-size: 18px; color: #444;}
+
+  /* Qualification */
+  #qualification {
+    padding: 50px 20px;
+    background: #f9f9f9;
+    text-align: center;
+  }
+  #qualification h2 {font-size: 2rem; margin-bottom: 30px; color: #222;}
+  .qualification-container {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;}
+  .qualification-box {
+    padding: 20px;
+    border-radius: 12px;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+  }
+  .qualification-box:hover {transform: translateY(-8px); box-shadow: 0 8px 20px rgba(0,0,0,0.2);}
+  .box-red {background: linear-gradient(135deg, #ff4e50, #f9d423);}
+  .box-orange {background: linear-gradient(135deg, #ff7e5f, #feb47b);}
+  .qualification-box h3 {font-size: 1.2rem; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;}
+  .qualification-box p {font-size: 0.95rem; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px;}
+
+  /* Skills */
+  #skills {padding: 60px 20px; background: #fff; text-align: center;}
+  #skills h2 {font-size: 2.2rem; margin-bottom: 40px; color: #222; font-weight: 700; text-transform: uppercase;}
+  .skills-container {display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; justify-items: center;}
+  .skill-box {
+    padding: 25px;
+    border-radius: 15px;
+    color: #fff;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    max-width: 250px;
+  }
+  .skill-box:hover {transform: translateY(-10px); box-shadow: 0 10px 25px rgba(0,0,0,0.25);}
+  .skill-red {background: linear-gradient(135deg, #ff4e50, #f9d423);}
+  .skill-orange {background: linear-gradient(135deg, #ff7e5f, #feb47b);}
+  .skill-box h3 {font-size: 1.2rem; margin-bottom: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;}
+  .skill-box p {font-size: 0.95rem; font-weight: 400; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px;}
+
+  /* WhatsApp Form */
+  .whatsapp-form-container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    max-width: 500px;
+    margin: 40px auto 0;
+  }
+  
+  .whatsapp-form-container h3 {
+    color: #25D366;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .whatsapp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .whatsapp-form input,
+  .whatsapp-form textarea {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f9f9f9;
+    color: #444;
+  }
+  
+  .whatsapp-form button {
+    padding: 12px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  
+  .whatsapp-form button:hover {
+    background: #128C7E;
+  }
+
+  /* Contact */
+  #contact {padding: 60px 20px; background: #fff3e0; text-align: center;}
+  #contact h2 {color: #e53935; margin-bottom: 20px;}
+  form {max-width: 500px; margin: auto; display: flex; flex-direction: column; gap: 15px;}
+  input, textarea {
+    padding: 12px;
+    border: 1px solid #ff7043;
+    border-radius: 8px;
+    background: #fff;
+    color: #444;
+  }
+  button {
+    padding: 12px;
+    background: linear-gradient(90deg, #e53935, #ff9800);
+    color: white; border: none; border-radius: 8px;
+    cursor: pointer; transition: 0.3s;
+  }
+  button:hover {opacity: 0.9;}
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: linear-gradient(90deg, #e53935, #ff7043);
+    color: white; font-size: 16px;
+  }
+  .footer-social {margin-bottom: 15px;}
+  .footer-social a {
+    margin: 0 12px; font-size: 24px;
+    text-decoration: none; color: #ffe082; transition: color 0.3s;
+  }
+  .footer-social a:hover {color: #fff;}
+  footer a.email-btn {
+    display:inline-block; font-size:18px;
+    color:#fff; background:#d32f2f;
+    padding:10px 20px; border-radius:5px;
+    text-decoration:none; margin-bottom: 10px;
+    transition: background 0.3s;
+  }
+  footer a.email-btn:hover {background:#ff5722;}
+
+  /* Custom symbols */
+  .symbol {
+    font-weight: bold;
+    margin: 0 3px;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav ul {display: none; flex-direction: column; background: #e53935; position: absolute; top: 60px; right: 0; width: 200px; text-align: center; border-radius: 0 0 8px 8px;}
+    nav ul.active {display: flex;}
+    .menu-toggle {display: flex;}
+    #home h1 {font-size: 36px;}
+    #home p {font-size: 18px;}
+    .slider-container {
+      height: 250px;
+    }
+    .photo-container {
+      height: 250px;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <h2>Ramesh Magar</h2>
+  <nav>
+    <ul id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#qualification">Qualification</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-toggle" onclick="document.getElementById('nav-links').classList.toggle('active')">
+      <div></div><div></div><div></div>
+    </div>
+  </nav>
+</header>
+
+<!-- Home -->
+<section id="home">
+  <h1>Hello, I'm <br> Ramesh Magar</h1>
+  <p>Korean Instructor | Japanese Instructor | Computer Trainer | Accounting Expert | Graphic Designer</p>
+  
+  <!-- New Animation Container -->
+  <div class="photo-container">
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Ramesh Magar" id="animated-photo">
+    <div class="animation-overlay">
+      <div class="crack crack-1"></div>
+      <div class="crack crack-2"></div>
+      <div class="crack crack-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    I am <b>Ramesh Magar</b>, a passionate instructor and trainer with expertise in 
+    <b>Korean, Japanese, Computer Skills, Accounting Software, and Graphic Design</b>. 
+    With years of teaching and training experience, I aim to empower students and professionals 
+    with practical knowledge and skills for career growth. I currently work as Head Coordinator at SUNRISE EDUCATION FOUNDATION.
+  </p>
+</section>
+
+<!-- Qualification -->
+<section id="qualification">
+  <h2>Qualification</h2>
+  <div class="qualification-container">
+    <div class="qualification-box box-red">
+      <h3><i class="fas fa-graduation-cap"></i> Bachelor in Business Studies</h3>
+      <p><i class="fas fa-university"></i> Tribhuvan University, 2075</p>
+    </div>
+    <div class="qualification-box box-orange">
+      <h3><i class="fas fa-language"></i> Japanese Language Instructor</h3>
+      <p><i class="fas fa-certificate"></i> JLPT N4, <i class="fas fa-certificate"></i> J-Test Certified</p>
+    </div>
+    <div class="qualification-box box-red">
+      <h3><i class="fas fa-language"></i> Korean Language Instructor</h3>
+      <p><i class="fas fa-certificate"></i> TOPIK Level 4 Certified</p>
+    </div>
+    <div class="qualification-box box-orange">
+      <h3><i class="fas fa-laptop-code"></i> Computer Expert</h3>
+      <p><i class="fas fa-desktop"></i> MS Office, <i class="fas fa-globe"></i> Web & IT Training</p>
+    </div>
+    <div class="qualification-box box-red">
+      <h3><i class="fas fa-calculator"></i> Accounting Software Expert</h3>
+      <p><span class="symbol">T</span> Tally, <span class="symbol">卐</span> Swastik, <span class="symbol">B</span> Busy, <span class="symbol">F</span> Fact & Other Software</p>
+    </div>
+    <div class="qualification-box box-orange">
+      <h3><i class="fas fa-paint-brush"></i> Graphic Designer</h3>
+      <p><i class="fas fa-palette"></i> Adobe Photoshop</p>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-container">
+
+    <a href="https://www.jlpt.jp/e/" target="_blank" class="skill-box skill-red" style="text-decoration:none; color:white;">
+      <h3><i class="fas fa-language"></i> Japanese Language</h3>
+      <p><i class="fas fa-certificate"></i> JLPT N4, <i class="fas fa-certificate"></i> J-Test</p>
+    </a>
+
+    <a href="https://www.topik.go.kr/" target="_blank" class="skill-box skill-orange" style="text-decoration:none; color:white;">
+      <h3><i class="fas fa-language"></i> Korean Language</h3>
+      <p><i class="fas fa-certificate"></i> TOPIK Level 4</p>
+    </a>
+
+    <a href="https://learn.microsoft.com/" target="_blank" class="skill-box skill-red" style="text-decoration:none; color:white;">
+      <h3><i class="fas fa-laptop-code"></i> Computer</h3>
+      <p><i class="fas fa-desktop"></i> MS Office, <i class="fas fa-globe"></i> Web & IT Training</p>
+    </a>
+
+    <a href="https://tallysolutions.com/" target="_blank" class="skill-box skill-orange" style="text-decoration:none; color:white;">
+      <h3><i class="fas fa-calculator"></i> Accounting Software</h3>
+      <p><span class="symbol">T</span> Tally, <span class="symbol">卐</span> Swastik, <span class="symbol">B</span> Busy, <span class="symbol">F</span> Fact</p>
+    </a>
+
+    <a href="https://www.adobe.com/creativecloud.html" target="_blank" class="skill-box skill-red" style="text-decoration:none; color:white;">
+      <h3><i class="fas fa-paint-brush"></i> Graphic Design</h3>
+      <p><i class="fas fa-palette"></i> Adobe Photoshop</p>
+    </a>
+
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" rows="5" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  
+  <!-- WhatsApp Form -->
+  <div class="whatsapp-form-container">
+    <h3><i class="fab fa-whatsapp"></i> Message me on WhatsApp</h3>
+    <form class="whatsapp-form" id="whatsappForm">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="text" id="phone" placeholder="Your Phone Number" required>
+      <textarea id="message" placeholder="Your Message" rows="3" required></textarea>
+      <button type="submit"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-social">
+    <a href="https://www.facebook.com/illameliramesh" target="_blank"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com/illameliramesh" target="_blank"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/@rmsmgr2" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://wa.me/9779810094146" target="_blank"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <a href="mailto:rameshshamal99@gmail.com" class="email-btn">📧 Email Me</a>
+  <p>&copy; 2025 RAMESH MAGAR. All Rights Reserved.<br>Powered by RAMESH MAGAR</p>
+</footer>
+
+<script>
+  // New Animation Sequence for Home Page
+  document.addEventListener('DOMContentLoaded', function() {
+    const photo = document.getElementById('animated-photo');
+    const overlay = document.querySelector('.animation-overlay');
+    const cracks = document.querySelectorAll('.crack');
+    
+    let animationStep = 0;
+    
+    function animatePhoto() {
+      switch(animationStep) {
+        case 0:
+          // Blur the image
+          photo.classList.remove('clear', 'glass-effect');
+          photo.classList.add('blur');
+          cracks.forEach(crack => crack.style.opacity = 0);
+          break;
+        case 1:
+          // Clear the image
+          photo.classList.remove('blur', 'glass-effect');
+          photo.classList.add('clear');
+          break;
+        case 2:
+          // Glass effect
+          photo.classList.remove('blur', 'clear');
+          photo.classList.add('glass-effect');
+          break;
+        case 3:
+          // Broken glass effect - show cracks
+          cracks.forEach(crack => crack.style.opacity = 1);
+          break;
+      }
+      
+      animationStep = (animationStep + 1) % 4;
+    }
+    
+    // Initial call
+    animatePhoto();
+    
+    // Set interval for animation sequence (3 seconds per step)
+    setInterval(animatePhoto, 3000);
+    
+    // Image Slider Functionality
+    const slides = document.querySelector('.slides');
+    const dots = document.querySelectorAll('.slider-dot');
+    const prevBtn = document.querySelector('.slider-arrow.prev');
+    const nextBtn = document.querySelector('.slider-arrow.next');
+    let currentSlide = 0;
+    let slideInterval;
+
+    // Function to show a specific slide
+    function showSlide(n) {
+      currentSlide = (n + 3) % 3; // Ensure it's between 0-2
+      slides.style.transform = translateX(-${currentSlide * 33.33}%);
+      
+      // Update dots
+      dots.forEach((dot, index) => {
+        dot.classList.toggle('active', index === currentSlide);
+      });
+    }
+
+    // Next slide function
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+
+    // Start auto sliding
+    function startSlideShow() {
+      slideInterval = setInterval(nextSlide, 3000);
+    }
+
+    // Stop auto sliding
+    function stopSlideShow() {
+      clearInterval(slideInterval);
+    }
+
+    // Event listeners for manual navigation
+    prevBtn.addEventListener('click', () => {
+      stopSlideShow();
+      showSlide(currentSlide - 1);
+      startSlideShow();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      stopSlideShow();
+      nextSlide();
+      startSlideShow();
+    });
+
+    // Event listeners for dots
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        stopSlideShow();
+        showSlide(index);
+        startSlideShow();
+      });
+    });
+
+    // Pause slider when hovering
+    const slider = document.querySelector('.slider-container');
+    slider.addEventListener('mouseenter', stopSlideShow);
+    slider.addEventListener('mouseleave', startSlideShow);
+
+    // Start the slideshow
+    startSlideShow();
+
+    // WhatsApp Form Functionality
+    const whatsappForm = document.getElementById('whatsappForm');
+    whatsappForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const phone = document.getElementById('phone').value;
+      const message = document.getElementById('message').value;
+      
+      // Format the message for WhatsApp
+      const formattedMessage = Hello Ramesh,%0A%0AMy name is ${name}.%0A${message}%0A%0AYou can contact me at: ${phone};
+      
+      // Open WhatsApp with the message
+      window.open(https://wa.me/9779810094146?text=${formattedMessage}, '_blank');
+    });
+  });
+</script>
+
+</body>
+</html>
